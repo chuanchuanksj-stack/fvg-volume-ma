@@ -96,6 +96,7 @@ trimOBs(isBull, maxCount) =>
                     array.remove(obs, i)
                     count -= 1
                     removed := true
+                    break
 
 addOB(isBull, top, bottom, startBar) =>
     v = nz(volume) + nz(volume[1]) + nz(volume[2])
@@ -187,6 +188,7 @@ trimLiqs(isBuy) =>
                     array.remove(liqs, i)
                     count -= 1
                     removed := true
+                    break
 
 if showLiq and not na(ph)
     v = nz(volume[liqLen])
@@ -341,6 +343,7 @@ trimFVGs(isBull) =>
                     array.remove(fvgs, i)
                     count -= 1
                     removed := true
+                    break
 
 if showFVG and low > high[2]
     txt = showText ? tfText() + "看多公允价值缺口" : ""
